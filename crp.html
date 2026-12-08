@@ -62,6 +62,14 @@
           <div class="button-row"><button class="btn btn-primary" id="confirmImport" disabled>Replace CRP data</button><button class="btn btn-quiet" id="cancelImport">Cancel preview</button></div>
         </div>
       </section>
+      <section class="panel crp-accounts" aria-labelledby="accountsTitle">
+        <div class="table-top"><div><strong id="accountsTitle">Disconnection &amp; reconnection operations</strong><p class="helper">Import your account workbook. Each worksheet becomes a team. Review the preview before replacing saved accounts.</p></div><label class="btn btn-primary">Import team workbook<input id="accountFile" type="file" accept=".xlsx,.xls,.csv,.tsv" hidden></label></div>
+        <p id="accountMessage" role="status" aria-live="polite"></p>
+        <div id="accountPreview" hidden><p id="accountPreviewInfo"></p><button class="btn btn-primary" id="saveAccounts">Replace account data</button><button class="btn btn-quiet" id="cancelAccounts">Cancel</button></div>
+        <div id="teamTabs" class="team-tabs" role="tablist" aria-label="Teams"></div>
+        <div class="table-wrap"><table class="table account-table"><thead id="accountHead"></thead><tbody id="accountRows"></tbody></table></div>
+        <div class="foot" id="accountTotals"></div>
+      </section>
       <div class="operations-grid">
         <section class="panel">
           <div class="modal-head"><h2 id="manualTitle">Manual daily entry</h2><p id="manualHelp">One total per date. Saving an existing date updates its amounts.</p></div>
@@ -92,5 +100,6 @@
   </div>
   <script src="vendor/xlsx.full.min.js"></script>
   <script src="crp.js"></script>
+  <script src="crp-accounts.js"></script>
 </body>
 </html>

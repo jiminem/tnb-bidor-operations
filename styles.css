@@ -332,3 +332,23 @@ body.auth-pending .login { display:none }
 #remarkEntries { display:grid; gap:12px; max-height:420px; overflow-y:auto; padding:2px; }
 .customer-remark label { display:block; margin-bottom:6px; font-size:.85rem; font-weight:600; }
 .customer-remark textarea { width:100%; min-width:0; }
+
+/* Workbook-style account operations */
+.crp-accounts { margin-bottom:24px; }
+.team-tabs { display:flex; gap:4px; padding:12px 0; overflow-x:auto; }
+.team-tabs button { border:1px solid #c9d6e4; background:#f1f5f9; padding:10px 20px; border-radius:6px; white-space:nowrap; cursor:pointer; }
+.team-tabs button[aria-selected="true"] { color:white; background:#1267a7; border-color:#1267a7; }
+.account-table { min-width:1650px; border-collapse:collapse; }
+.account-table th { background:#1267a7; color:white; white-space:normal; }
+.account-table th,.account-table td { border:1px solid #cfdae5; vertical-align:middle; }
+.account-table td:nth-child(3),.account-table td:nth-child(5) { min-width:180px; white-space:normal; }
+.account-table input { width:110px; padding:7px; border:1px solid #aabccc; border-radius:4px; }
+.remark-switch { display:flex; gap:3px; }
+.remark-switch button { border:1px solid #b8c8d5; border-radius:5px; padding:8px 10px; background:#fff; cursor:pointer; }
+.remark-switch .remark-red[aria-pressed="true"] { background:#b42328; border-color:#b42328; color:white; }
+.remark-switch .remark-green[aria-pressed="true"] { background:#168044; border-color:#168044; color:white; }
+.remark-switch button:disabled { opacity:.45; cursor:default; }
+.account-table small { display:block; font-size:11px; margin-top:6px; }
+.reading-field { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:4px 0; }
+.crp-accounts [role="status"] { padding:0 20px; }
+#accountPreview { padding:16px; background:#edf5ff; }

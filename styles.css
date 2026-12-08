@@ -352,3 +352,7 @@ body.auth-pending .login { display:none }
 .reading-field { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:4px 0; }
 .crp-accounts [role="status"] { padding:0 20px; }
 #accountPreview { padding:16px; background:#edf5ff; }
+
+.account-mapping { padding:16px 24px; background:#f3f7fb; border-block:1px solid #cfdae5; }
+.account-mapping .mapping-grid { grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); }
+.account-mapping label { display:block; font-size:12px; }

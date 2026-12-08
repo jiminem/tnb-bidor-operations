@@ -2,19 +2,25 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),XLSX=require('../vendor/xlsx.full.min.js'),S=require('../lib/shared.cjs');
 test('team workbook preview, payments, DC readings and shared validation',async()=>{
- const ids=['accountMessage','teamTabs','accountPreview','saveAccounts','accountPreviewInfo','accountHead','accountRows','accountTotals','accountFile','cancelAccounts'];
+ const ids=['accountMapping','accountMessage','teamTabs','accountPreview','saveAccounts','accountPreviewInfo','accountHead','accountRows','accountTotals','accountFile','cancelAccounts'];
  const els=Object.fromEntries(ids.map(id=>[id,{innerHTML:'',textContent:'',value:'',hidden:false}]));
  let notify;const state=S.initial();
  const ctx={XLSX,console,SharedDashboard:{onChange(fn){notify=fn},async mutate(action,payload){S.mutate(state,'10077218',{action,...payload});notify({staff:'10077218',crp:state.crp});}},document:{getElementById:id=>els[id]}};
  vm.createContext(ctx);vm.runInContext(fs.readFileSync('crp-accounts.js','utf8'),ctx);notify({staff:'10077218',crp:state.crp});
  const wb=XLSX.utils.book_new();
- for(const team of ['TEAM 1','TEAM 2'])XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Operations title'],['Account Number','Account Name','Total Outstanding','Total Paid','Total Unpaid','Meter No','Remark'],['2100000001','Test account',100,0,120,'M001','DC']]),team);
+ for(const team of ['TEAM 1','TEAM 2'])XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Operations title'],['Account\nNumber','Customer details','Total Outstanding (RM)','Amount Paid','Balance','Meter Number','Remark'],['2100000001','Test account',100,0,120,'M001','DC']]),team);
  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Totals']]),'SUMMARY');
  await els.accountFile.onchange({target:{files:[{name:'teams.xlsx',size:100,arrayBuffer:async()=>XLSX.write(wb,{type:'buffer',bookType:'xlsx'})}],value:''}});
+ assert.match(els.accountMapping.innerHTML,/Check column matches/);
+ const mapping={dataset:{map:'name'},value:'1'};
+ els.accountMapping.onchange({target:{closest:()=>mapping}});
+ assert.match(els.accountRows.innerHTML,/Test account/);
+ assert.match(els.accountRows.innerHTML,/M001/);
+ assert.match(els.accountRows.innerHTML,/100.00/);
  assert.equal(els.accountPreview.hidden,false);assert.match(els.accountPreviewInfo.textContent,/2 accounts across 2 teams/);assert.equal(state.crp.accounts,undefined);
  await els.saveAccounts.onclick(); // The click handler launches the asynchronous save.
  await new Promise(resolve=>setImmediate(resolve));
- assert.equal(state.crp.accounts.length,2);assert.equal(state.crp.accounts[0].unpaid,120);
+ assert.equal(state.crp.accounts.length,2);assert.equal(state.crp.accounts[0].unpaid,120);assert.equal(state.crp.accounts[0].name,'Test account');assert.equal(state.crp.accounts[0].meter,'M001');
  const input={dataset:{field:'paid'},value:'120',closest:()=>({dataset:{account:state.crp.accounts[0].id}})};
  els.accountRows.onchange({target:{closest:()=>input}});await new Promise(resolve=>setImmediate(resolve));
  assert.equal(state.crp.accounts[0].unpaid,0);
